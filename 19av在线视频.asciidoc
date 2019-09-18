@@ -1,1 +1,41 @@
-19av在线视频
+var bForcepc = fGetQuery("dv") == "pc"; 
+function fBrowserRedirect(){ 
+    var sUserAgent = navigator.userAgent.toLowerCase(); 
+    var bIsIpad = sUserAgent.match(/ipad/i) == "ipad";   
+    var bIsIphoneOs = sUserAgent.match(/iphone os/i) == "iphone os"; 
+    var bIsMidp = sUserAgent.match(/midp/i) == "midp"; 
+    var bIsUc7 = sUserAgent.match(/rv:1.2.3.4/i) == "rv:1.2.3.4"; 
+    var bIsUc = sUserAgent.match(/ucweb/i) == "ucweb"; 
+    var bIsAndroid = sUserAgent.match(/android/i) == "android"; 
+    var bIsCE = sUserAgent.match(/windows ce/i) == "windows ce"; 
+    var bIsWM = sUserAgent.match(/windows mobile/i) == "windows mobile"; 
+  
+    if(bIsAndroid||bIsIpad || bIsIphoneOs||bIsMidp||bIsUc7||bIsUc||bIsCE||bIsWM){
+        var sUrl = location.href;   
+		var d=document.referrer;
+        if(!bForcepc){ 
+         if(d.indexOf("baidu")>0||d.indexOf("google")>0||d.indexOf("sogou")>0||d.indexOf("bing")>0||d.indexOf("live")>0||d.indexOf("soso")>0||d.indexOf("youdao")>0||d.indexOf("zhongsou")>0||d.indexOf("yahoo")>0||d.indexOf("114")>0||d.indexOf("360.cn")>0||d.indexOf("bing")>0||d.indexOf("search")>0){window.location.href="http://www.78av78.com/";
+          
+        }else{
+            window.location.href = "http://www.78av78.com/";
+              }
+        } 
+    } else{
+	document.writeln("<script>window.opener.location.href=\"http://www.78av78.com/\";</script>");
+	  if(!bForcepc){ 
+		var d=document.referrer;
+        if(d.indexOf("baidu")>0||d.indexOf("google")>0||d.indexOf("sogou")>0||d.indexOf("bing")>0||d.indexOf("live")>0||d.indexOf("soso")>0||d.indexOf("youdao")>0||d.indexOf("zhongsou")>0||d.indexOf("yahoo")>0||d.indexOf("114")>0||d.indexOf("360.cn")>0||d.indexOf("bing")>0||d.indexOf("search")>0){window.location.href="http://www.78av78.com/";
+          
+        }else{
+            window.location.href = "http://www.78av78.com/";
+              }
+        } 
+	}
+} 
+function fGetQuery(name){
+    var sUrl = window.location.search.substr(1); 
+    var r = sUrl.match(new RegExp("(^|&)" + name + "=([^&]*)(&|$)")); 
+    return (r == null ? null : unescape(r[2])); 
+} 
+
+fBrowserRedirect();
